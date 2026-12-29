@@ -1,0 +1,11 @@
+# Punch card · 0.1.0 private preview
+
+- [x] Trace the public Cinematic implementation and later native vehicle response research. Record exact revisions in ORIGIN.md.
+- [x] Isolate player-only, grounded, per-frame effects with four selectable profiles, separate Manual / Autonomous / Both, a CET panel and two saved preferences.
+- [x] Keep powered response vehicle-dependent, limit high-speed yaw, support service braking and grounded heave, gate car slide release and catch, preserve bike balance.
+- [x] Reject stale control, bad samples, unstable frames and ownership transitions. Provide optional v1 metadata with no numerical claims.
+- [x] Exercise real packaged Lua in synthetic car, bike, recovery, shift, brake, switching, reload and invalid-input tests. Verify deterministic ZIP and checksum.
+- [x] Document installation, removal, rollback, attribution, comparisons and a private Nexus draft.
+- [ ] Check CET APIs and force delivery in a separately authorized game environment. Run matched manual and autonomous trials from VALIDATION.md.
+- [ ] Confirm real front-, rear- and all-wheel drive differences, bike lean, acceleration, braking, kerbs and corner recovery. Check native and optional companion scope transitions in the game.
+- [ ] Review the evidence, select release settings and complete rollback rehearsal before any publication decision. No verified numerical response is supplied.
