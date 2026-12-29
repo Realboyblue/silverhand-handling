@@ -22,3 +22,7 @@
 
 - [x] Native AutoDrive scope switches off on manual takeover. No autonomous pace claim.
 - [x] Correct the displayed build label for the beta. Retain RC1 for rollback.
+
+## Released on Nexus
+
+[Beta 0.1.1](https://www.nexusmods.com/cyberpunk2077/mods/42826), file 197843, tag `v0.1.1-beta.1`, source `7cbbfde534`. Verified the public ZIP against the build. See [release checksums](Releases.md). Keep GitHub private.

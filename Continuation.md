@@ -23,3 +23,7 @@ Freeze the manual experience after the standalone Hella and Hoon checks and the 
 ## Initial public beta
 
 The only runtime change from v0.1.1-rc.1 is the CET status string. Compare the ZIP Lua entries to RC1 and retain the release tag. The autonomous scope transition check on an isolated Hoon is in Measurements.md. It provides no numerical driving coefficients.
+
+## Released on Nexus
+
+[Beta 0.1.1](https://www.nexusmods.com/cyberpunk2077/mods/42826), file 197843, tag `v0.1.1-beta.1`, source `7cbbfde534`. Verified the public ZIP against the build. See [release checksums](Releases.md). Keep GitHub private.
