@@ -10,3 +10,9 @@
 - [ ] Check CET APIs and force delivery in a separately authorized game environment. Run matched manual and autonomous trials from VALIDATION.md.
 - [ ] Confirm real front-, rear- and all-wheel drive differences, bike lean, acceleration, braking, kerbs and corner recovery. Check native and optional companion scope transitions in the game.
 - [ ] Review the evidence, select release settings and complete rollback rehearsal before any publication decision. No verified numerical response is supplied.
+
+## Initial live trials
+
+- [x] Standalone Hoon, manual Stock, Grip and Arcade, stationary API and overlay switching, matched steering inputs and braking comparison.
+- [x] Motorcycle with model and voice companions, Stock to Arcade to Stock. No native control during measured inputs.
+- [ ] Expand the vehicle sample and establish repeatability. Verify handling while the optional controller is active, braking under traffic and recovery from sustained sideslip.

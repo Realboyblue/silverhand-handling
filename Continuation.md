@@ -11,3 +11,7 @@ Version 0.1.1 adds `GetMod('SilverhandHandling').configure({v=1,profile='arcade'
 Run `python3 test.py` and `python3 build.py` locally. The distributable and its checksum are generated in `dist/`. Only two Lua files, README, CHANGELOG and ORIGIN ship under the mod's own directory. To release, synchronize the version in the runtime, builder and docs, rerun tests, verify the exact archive, and complete the outstanding gameplay checks before submitting the draft for approval. Keep prior complete packages for rollback. This preview still requires gameplay validation and publication approval.
 
 The highest-risk gaps are actual CET API and event behavior, game timing, power and shift feedback, high-speed damping, yaw couple strength, motorcycle lean, and catching an already developing slide. The synthetic results cannot establish real handling gains. Check Stock first, then Grip. Preserve failed comparisons.
+
+## 0.1.1 live follow-up
+
+Supersedes the offline-only status above. See Measurements.md for initial 2.51 manual trials. Independent Hoon test with no sibling installed. Stock and Arcade were switched through the overlay and preferences verified. Shot-to-shot throttle and grade differences preclude broad tuning claims. Keep runtime profile metadata unverified for controller calibration. No tuning edits from these trials.

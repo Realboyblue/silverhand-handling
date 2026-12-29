@@ -1,6 +1,6 @@
 # Silverhand Performance Handling
 
-**Private draft for 0.1.1. Unpublished. Offline tests only.**
+**Private draft for 0.1.1. Unpublished. Early PC 2.51 trials.**
 
 Give your own car or motorcycle a different feel from the CET overlay. Start in Stock, choose Performance Grip for added corner support, or try Arcade Performance for stronger responses. Drift is for cars and follows an existing powered slide. Lift or straighten to begin the catch. The game keeps control of its pedals, drivetrain and steering.
 
@@ -12,7 +12,7 @@ Targeting Cyberpunk 2077 2.51 on PC with compatible Cyber Engine Tweaks. Quit, e
 
 **Limits**
 
-These profiles have only been compared using synthetic inputs. Actual steering, braking distances, drift recovery, suspension response, bike balance and mod compatibility need game testing. No speed, safety or handling gain is guaranteed. Other grip, downforce, acceleration and Cinematic assists can stack. Disable overlaps for comparison. This mod has no route planner or obstacle avoidance.
+An initial Type-66 Hoon check showed a higher peak speed and shorter braking segment with Grip and Arcade than with Stock. A motorcycle also responded to Arcade and returned to its previous performance when set to Stock. Your vehicle, road and other mods can affect the result. Drift, suspension, bike balance and broad compatibility need further testing.
 
 **Removal**
 
