@@ -1,6 +1,6 @@
 # Continuation · 0.1.1 · 2026-12-29
 
-This is a standalone private preview. No game session or installation was used. The source tree and build are independent of the original combined driver and sibling repositories. See ORIGIN.md for lineage, VALIDATION.md for evidence and PunchCard.md for open work.
+The [0.1.1 beta](Releases.md) is live on Nexus. The source tree and build are independent of the original combined driver and sibling repositories. See ORIGIN.md for lineage, VALIDATION.md for evidence and PunchCard.md for open work.
 
 `SilverhandHandling/init.lua` owns the CET adapter, overlay, preference file, eligibility guards and event queue. `silverhand_response.lua` computes motion and continuity state without engine handles. Profile and scope changes clear state, as do ownership changes and invalid samples. A stable baseline is required before any force. Existing impulses are transient and actual momentum remains.
 
@@ -8,13 +8,13 @@ Optional interface version 1 uses `tostring(vehicle:GetEntityID().hash)`. The re
 
 Version 0.1.1 adds `GetMod('SilverhandHandling').configure({v=1,profile='arcade',scope='manual'})`. Request only from an idle player-driver with the overlay closed. Confirm a literal true before proceeding. A true result confirms that the two settings were saved and read back. Impulse delivery requires a separate check. Use a separate Stock request between trials and confirm active response during eligible motion. No change to the handling calculations. See README for failure behavior.
 
-Run `python3 test.py` and `python3 build.py` locally. The distributable and its checksum are generated in `dist/`. Only two Lua files, README, CHANGELOG and ORIGIN ship under the mod's own directory. To release, synchronize the version in the runtime, builder and docs, rerun tests, verify the exact archive, and complete the outstanding gameplay checks before submitting the draft for approval. Keep prior complete packages for rollback. This preview still requires gameplay validation and publication approval.
+Run `python3 test.py` and `python3 build.py` locally. The distributable and its checksum are generated in `dist/`. Only two Lua files, README, CHANGELOG and ORIGIN ship under the mod's own directory. To release, synchronize the version in the runtime, builder and docs, rerun tests, verify the exact archive, and validate changes in isolated gameplay. Keep prior complete packages for rollback.
 
 The highest-risk gaps are actual CET API and event behavior, game timing, power and shift feedback, high-speed damping, yaw couple strength, motorcycle lean, and catching an already developing slide. The synthetic results cannot establish real handling gains. Check Stock first, then Grip. Preserve failed comparisons.
 
 ## 0.1.1 live follow-up
 
-Supersedes the offline-only status above. See Measurements.md for initial 2.51 manual trials. Independent Hoon test with no sibling installed. Stock and Arcade were switched through the overlay and preferences verified. Shot-to-shot throttle and grade differences preclude broad tuning claims. Keep runtime profile metadata unverified for controller calibration. No tuning edits from these trials.
+See Measurements.md for initial 2.51 manual trials. Independent Hoon test with no sibling installed. Stock and Arcade were switched through the overlay and preferences verified. Shot-to-shot throttle and grade differences preclude broad tuning claims. Keep runtime profile metadata unverified for controller calibration. No tuning edits from these trials.
 
 ## 0.1.1 RC1
 
@@ -27,3 +27,7 @@ The only runtime change from v0.1.1-rc.1 is the CET status string. Compare the Z
 ## Released on Nexus
 
 [Beta 0.1.1](https://www.nexusmods.com/cyberpunk2077/mods/42826), file 197843, tag `v0.1.1-beta.1`, source `7cbbfde534`. Verified the public ZIP against the build. See [release checksums](Releases.md). Keep GitHub private.
+
+## Optional independent controller
+
+The public beta ran in Grip with Autonomous scope on a Hoon alongside private Autopilot alpha.3. The companion was active for 4,738 samples. Grip reported active for 3,296 of those and for zero of the 296 sampled after handback. Native AutoDrive remained off. The operator restored Stock and Manual while parked. This checks activation and handoff only. The ride missed its destination. No verified response coefficients or pace comparison follow from these counts.

@@ -16,12 +16,14 @@
 
 - [x] Standalone Hoon, manual Stock, Grip and Arcade, stationary API and overlay switching, matched steering inputs and braking comparison.
 - [x] Motorcycle with model and voice companions, Stock to Arcade to Stock. No native control during measured inputs.
-- [ ] Expand the vehicle sample and establish repeatability. Verify handling while the optional controller is active, braking under traffic and recovery from sustained sideslip.
+- [ ] Expand the vehicle sample and establish repeatability. Measure braking in traffic and recovery from sustained sideslip.
 
 - [x] Owned Hella in standalone mode, Stock and Arcade manual throttle and braking. Comparison in Measurements.md.
 
 - [x] Native AutoDrive scope switches off on manual takeover. No autonomous pace claim.
 - [x] Correct the displayed build label for the beta. Retain RC1 for rollback.
+
+- [x] Grip responded during independent control and disengaged at handback. Keep controller calibration unverified.
 
 ## Released on Nexus
 
