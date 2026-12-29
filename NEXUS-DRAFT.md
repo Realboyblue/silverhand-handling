@@ -1,6 +1,6 @@
 # Silverhand Performance Handling
 
-**Private draft for 0.1.0. Unpublished. Offline tests only.**
+**Private draft for 0.1.1. Unpublished. Offline tests only.**
 
 Give your own car or motorcycle a different feel from the CET overlay. Start in Stock, choose Performance Grip for added corner support, or try Arcade Performance for stronger responses. Drift is for cars and follows an existing powered slide. Lift or straighten to begin the catch. The game keeps control of its pedals, drivetrain and steering.
 

@@ -6,6 +6,7 @@ local function vector(x,y,z) return {x=x,y=y,z=z} end
 function registerForEvent(key, f) callbacks[key] = f end
 function GetMountedVehicle() if not flags.dismount then return car end end
 function GetMod(name)
+    if name == 'RoadPilot' then return flags.legacy and {} end
     assert(name == 'SilverhandAutopilot')
     if flags.pilot then
         return {isDriving=function(id)
@@ -44,20 +45,29 @@ function Game.GetStatPoolsSystem()
         return flags.damage and 10 or 90
     end}
 end
+function Game.GetScriptableSystemsContainer()
+    return {Get=function(_,key)
+        assert(key == 'AutoDriveSystem')
+        if flags.noSystem then return nil end
+        return {GetAutodriveEnabled=function() return flags.native == true end}
+    end}
+end
+function player:IsInCombat() return flags.combat end
+function player:PSIsInDriverCombat() return flags.driverCombat end
 function Game.GetPlayer() if not flags.absent then return player end end
 function player:GetEntityID() return {hash='player'} end
 function car:GetEntityID() return {hash=self.id} end
 function car:GetVehicleType() return flags.bike and 2 or (flags.boat and 3 or 1) end
 function car:IsPlayerDriver() return not flags.passenger end
-function car:IsAutoDriveModeEnabled() return flags.auto end
+function car:IsAutoDriveModeEnabled() return flags.auto == true end
 function car:IsInAir() return flags.air end
 function car:IsInQuestOrScenePhysicsState() return flags.scene end
 function car:IsVehicleForceBrakesQuickhackActive() return flags.hackBrake end
 function car:IsVehicleAccelerateQuickhackActive() return flags.hackGas end
 function car:GetWorldPosition() return vector(42, -12, 3) end
 function car:GetWorldForward() return vector(math.cos(self.heading), math.sin(self.heading), 0) end
-function car:GetLinearVelocity() return vector(self.vx, self.vy, 0) end
-function car:GetWorldOrientation() return {i=0, j=0, k=0, r=1} end
+function car:GetLinearVelocity() return vector(self.vx, self.vy, self.vz or 0) end
+function car:GetWorldOrientation() return {i=flags.tilt and 1 or 0, j=0, k=0, r=1} end
 function car:GetTotalMass() return self.mass end
 function car:AreFrontWheelsCentered() return false end
 function car:QueueEvent(e) events[#events+1] = e end
@@ -189,3 +199,95 @@ io.open = opener
 active()
 callbacks.onShutdown()
 print('CET lifecycle, handoffs, interruptions, bike exclusion, impulses and preferences passed.')
+
+-- No new I/O on updates. Failed selectors cannot change the live selection.
+local function request(p, s)
+    return api.configure({v=1,profile=p or 'arcade',scope=s or 'manual'})
+end
+local function saved()
+    local fh = assert(opener('preferences.txt','r'))
+    local bytes = fh:read('*a')
+    fh:close()
+    return bytes
+end
+car.vx, car.acceleration = 0, 0
+assert(request() == false)
+callbacks.onInit()
+assert(request('stock') == true)
+assert(saved() == 'stock\nmanual\n')
+local opens = 0
+io.open = function(...) opens = opens+1; return opener(...) end
+assert(api.configure(nil)==false)
+for _,invalid in ipairs({
+    'arcade',{}, {v=1,profile='invalid',scope='manual'}, {v=2,profile='grip',scope='auto'},
+    {v=1,profile='arcade',scope='bad'}, {v=1,profile='arcade'}, {v=1,scope='both'},
+    {v='1',profile='grip',scope='auto'}, {v=1,profile='arcade',scope='manual',extra=true}
+}) do assert(api.configure(invalid)==false) end
+for _,key in ipairs({'pregame','pause','menu','photo','radial','air','scene','passenger','dismount',
+                    'absent','hackBrake','hackGas','boat','damage','dead','auto','legacy','combat',
+                    'driverCombat','native','noSystem','tilt'}) do
+    flags[key]=true
+    assert(request()==false,key)
+    flags[key]=nil
+end
+for _,mode in ipairs({'on','fail','invalid'}) do
+    flags.pilot=mode
+    assert(request()==false)
+end
+flags.pilot=nil
+callbacks.onOverlayOpen()
+assert(request()==false)
+callbacks.onOverlayClose()
+for _,k in ipairs({'vx','vy','vz','acceleration','deceleration'}) do
+    car[k]=0.05
+    assert(request()==false, k)
+    car[k]=-0.1
+    assert(request()==false, k)
+    car[k]=0/0
+    assert(request()==false, k)
+    car[k]=0
+end
+for i=1,60 do frame() end
+assert(opens==0 and saved()=='stock\nmanual\n')
+assert(request()==true and opens==2)
+assert(saved()=='arcade\nmanual\n' and api.getResponse(car.id)==nil)
+car.acceleration=1
+active('arcade')
+assert(request('stock')==false and api.getResponse(car.id).profile=='arcade')
+assert(opens==2)
+car.acceleration,car.vx=0,0
+io.open=opener
+for _,fault in ipairs({'write','close','missing','mismatch'}) do
+    local attempts=0
+    io.open=function(path,mode)
+        attempts=attempts+1
+        if fault=='write' and attempts==1 then return nil end
+        if fault=='close' and attempts==1 then
+            return {write=function() return true end,close=function() return nil end}
+        end
+        if mode=='r' and fault=='missing' then return nil end
+        if mode=='r' and fault=='mismatch' then
+            return {read=function() return 'grip\nboth\n' end,close=function() return true end}
+        end
+        return opener(path,mode)
+    end
+    assert(request('stock')==false)
+    io.open=opener
+    assert(saved()=='arcade\nmanual\n')
+    assert(selectMode(''):find('Arcade Performance / Manual'))
+end
+flags.pilot='off'
+for _,p in ipairs({'grip','drift','arcade','stock'}) do
+    for _,s in ipairs({'manual','both','auto'}) do
+        assert(request(p,s)==true)
+        assert(saved()==p..'\n'..s..'\n')
+    end
+end
+flags.bike,car.mass=true,380
+assert(request('grip','both')==true)
+callbacks.onShutdown()
+assert(request()==false)
+callbacks.onInit()
+assert(selectMode(''):find('Performance Grip / Both'))
+callbacks.onShutdown()
+print('Parked selector validation, no polling, save readback, failed writes and reload passed.')

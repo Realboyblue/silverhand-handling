@@ -1,6 +1,6 @@
 # Silverhand Performance Handling
 
-**0.1.0 · Private preview · Offline tests only**
+**0.1.1 · Private preview · Offline tests only**
 
 A standalone Cyber Engine Tweaks (CET) handling mod for Cyberpunk 2077 on PC. Drive the car or motorcycle yourself. No Silverhand driver, additional controller, service or other mod is required beyond CET. The target is game 2.51 with a compatible CET build. The preview has yet to be driven in the game.
 
@@ -22,6 +22,20 @@ A standalone Cyber Engine Tweaks (CET) handling mod for Cyberpunk 2077 on PC. Dr
 
 Only the selected profile and scope are stored in local `preferences.txt`. A failed write leaves the selection active for this session. There is no gameplay log, network access or control binding.
 
+## Optional profile selectors
+
+An optional CET companion can request a saved selection once the player has parked. The regular overlay works independently.
+
+```lua
+local handling = GetMod('SilverhandHandling')
+local accepted = handling and handling.configure and
+    handling.configure({v=1, profile='arcade', scope='manual'})
+```
+
+Pass exactly three fields. Profiles are `stock`, `grip`, `arcade` or `drift`. Scopes are `manual`, `auto` or `both`. Only `true` confirms the save and matching readback. A successful request clears the previous motion baseline. A failed save leaves the current session selection in place and attempts to restore it on disk. Check the panel before restarting if a warning appears.
+
+Call once per requested change with the overlay closed. The player must be the driver of a stationary, upright car or motorcycle, under manual control with both pedals released. The speed tolerance is under 0.05 m/s in three dimensions. Requests are refused during menus, combat, scene physics, relevant quickhacks, low vehicle health, AutoDrive or active Silverhand Autopilot, or while legacy RoadPilot is detected. The API never issues driving commands or polls a preferences file. The separate `getResponse(id)` lookup still reports only active, unverified metadata. It cannot confirm a parked selection.
+
 ## Behavior and limits
 
 - The game keeps its own steering, pedals, gearing, driven wheels, springs and friction settings. The mod adds brief impulses at the current chassis. It never writes vehicle records, changes a transform or holds a control. Stock leaves other installed physics mods active. Disable overlapping power, gravity, drift, grip and legacy Cinematic assists before comparison because forces can add up.
@@ -36,4 +50,4 @@ Select Stock and stop safely. Quit the game and remove only `bin/x64/plugins/cyb
 
 ## Source and verification
 
-Run `python3 test.py` from the source root with Python 3.10+ and LuaJIT, Lua 5.4 or a Lua 5.4 shared library. The tests build and extract a temporary preview and exercise its Lua without the game. Run `python3 build.py` and then `(cd dist && sha256sum -c Silverhand-Performance-Handling-0.1.0.zip.sha256)` to package and check the five-file ZIP. The source includes `VALIDATION.md` with controlled comparisons and untested cases. See `ORIGIN.md` for attribution and `CHANGELOG.md` for scope.
+Run `python3 test.py` from the source root with Python 3.10+ and LuaJIT, Lua 5.4 or a Lua 5.4 shared library. The tests build and extract a temporary preview and exercise its Lua without the game. Run `python3 build.py` and then `(cd dist && sha256sum -c Silverhand-Performance-Handling-0.1.1.zip.sha256)` to package and check the five-file ZIP. The source includes `VALIDATION.md` with controlled comparisons and untested cases. See `ORIGIN.md` for attribution and `CHANGELOG.md` for scope.

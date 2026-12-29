@@ -1,4 +1,4 @@
-# Validation · 0.1.0
+# Validation · 0.1.1
 
 ## Reproduce offline
 
@@ -27,11 +27,13 @@ These numbers show how the Lua behaves in this model. They cannot predict a spec
 
 The suite also checks energy-neutral lateral rotation, high-speed damping, no boost on gear interruption, combined pedals, grade correction, response under 30/60/144 Hz delivery, vertical load, damper signs, lean consistency, heavy vehicle response and invalid samples. `tests/lifecycle.lua` exercises CET callback timing, preference reads and failures, paired yaw events, scopes, ownership changes, overlay, shutdown, menu, scene, damage, airborne, hitches and companion failure.
 
+The 0.1.1 packaged lifecycle suite also checks every valid preference combination, verifies file readback, rejects malformed requests, moving or non-idle vehicles, uncertain AI ownership, legacy RoadPilot, menus, scene and overlay use, and tests write, close and readback failures. The tests count file opens across ordinary frame updates. Re-running the synthetic comparisons produced the same responses as 0.1.0.
+
 ## In-game acceptance still open
 
 Use a separately authorized test installation. Establish a native baseline with this mod absent, then re-run Stock on the same vehicle, road, direction, weather and controller. Disable overlapping handling mods first. Repeat each comparison in both directions at least three times. Record failed runs and dispersion. Separate human-driver findings from autonomous ones.
 
-1. Check CET loading without other Silverhand products. Verify Stock and Manual on first launch, settings persistence, scope labels, overlays, reset, exit and removal. Confirm no script errors and no handling change in Stock.
+1. Check CET loading without other Silverhand products. Separately test the optional parked selector, its saved values after restart and refusal under motion or AI control. Verify Stock and Manual on first launch, settings persistence, scope labels, overlays, reset, exit and removal. Confirm no script errors and no handling change in Stock.
 2. Compare a front-drive commuter, rear-drive sports car, all-wheel-drive car, heavier car and motorcycle. Confirm actual drivetrains independently. Check launch, shift interruption, 10–20 m/s, 20–3 m/s and stopping from everyday traffic speed. Compare zero-throttle coast and two-pedal behavior. Verify native power differences remain.
 3. Compare slalom, lane return, mid-corner braking, high-speed sweep, uneven shoulder, kerb and crest. Check yaw oscillation, vertical bounce and loss of control. Compare matched left/right power slides, lift, countersteer, recovery and powered exits. Check Drift leaves bikes stock. Test bike lean, low-speed turns and braking independently.
 4. Switch car, driver mode, profile and scope. Exercise native AutoDrive and optional Silverhand Autopilot independently, including takeover while braking. Check hitch, menu, photo mode, scene, quickhack, damage, exit, dismount, shutdown, reload and rollback. Confirm no stale forces and no persistent tuning change.

@@ -1,4 +1,4 @@
--- Silverhand Performance Handling 0.1.0
+-- Silverhand Performance Handling 0.1.1
 local response = require('silverhand_response')
 local profile, scope = 'stock', 'manual'
 local names = {stock='Stock', grip='Performance Grip', arcade='Arcade Performance', drift='Drift'}
@@ -26,9 +26,9 @@ local function loadSettings()
     else warning = 'Invalid preferences. Using Stock and Manual.' end
 end
 
-local function saveSettings()
+local function saveSettings(p, s)
     local f = assert(io.open('preferences.txt', 'w'))
-    local written = f:write(profile, '\n', scope, '\n')
+    local written = f:write(p, '\n', s, '\n')
     local closed = f:close()
     assert(written and closed)
 end
@@ -37,7 +37,7 @@ local function selectMode(p, s)
     profile, scope = p, s
     reset('Selection changed')
     warning = nil
-    if not pcall(saveSettings) then warning = 'Cannot save preferences. Session only.' end
+    if not pcall(saveSettings, p, s) then warning = 'Cannot save preferences. Session only.' end
 end
 
 local function driverIsAuto(car, id)
@@ -59,6 +59,61 @@ local function playing()
     local ui = blackboards:Get(defs.UI_System)
     local photo = blackboards:Get(defs.PhotoMode)
     return ui and photo and not ui:GetBool(defs.UI_System.IsInMenu) and not photo:GetBool(defs.PhotoMode.IsActive)
+end
+
+-- Companion selectors can change the same two preferences while parked.
+-- This check runs only on an explicit request, including when Stock is selected.
+local function parked()
+    if not ready or visible or not playing() or GetMod('RoadPilot') then return false end
+    local player = Game.GetPlayer()
+    local car = player and GetMountedVehicle(player)
+    if not car or not car:IsPlayerDriver() or player:IsInCombat() or player:PSIsInDriverCombat() then
+        return false
+    end
+    local kind = car:GetVehicleType()
+    if kind ~= gamedataVehicleType.Car and kind ~= gamedataVehicleType.Bike then return false end
+    local entity = car:GetEntityID()
+    local system = Game.GetScriptableSystemsContainer():Get('AutoDriveSystem')
+    if system:GetAutodriveEnabled() ~= false or car:IsAutoDriveModeEnabled() ~= false
+        or driverIsAuto(car, tostring(entity.hash)) ~= false or car:IsInAir()
+        or car:IsInQuestOrScenePhysicsState() or car:IsVehicleForceBrakesQuickhackActive()
+        or car:IsVehicleAccelerateQuickhackActive() then return false end
+    local pools = Game.GetStatPoolsSystem()
+    local health = gamedataStatPoolType.Health
+    local v = car:GetLinearVelocity()
+    local q = car:GetWorldOrientation()
+    return pools:GetStatPoolValue(player:GetEntityID(), health, true) > 0
+        and pools:GetStatPoolValue(entity, health, true) > 22
+        and 1-2*(q.i^2 + q.j^2) > 0.88
+        and car.acceleration == 0 and car.deceleration == 0
+        and v.x^2 + v.y^2 + v.z^2 < 0.05^2
+end
+
+local function persist(p, s)
+    saveSettings(p, s)
+    local f = assert(io.open('preferences.txt', 'r'))
+    local saved = f:read('*a')
+    assert(f:close() and saved == p .. '\n' .. s .. '\n')
+end
+
+local function configure(request)
+    if type(request) ~= 'table' or request.v ~= 1 then return false end
+    local p, s = request.profile, request.scope
+    if not names[p] or not scopes[s] then return false end
+    for k in pairs(request) do
+        if k ~= 'v' and k ~= 'profile' and k ~= 'scope' then return false end
+    end
+    if not parked() then return false end
+    if not pcall(persist, p, s) then
+        -- A failed write may already have truncated the file. Keep the
+        -- previous session selection and try to restore it on disk.
+        pcall(saveSettings, profile, scope)
+        warning = 'Could not verify preferences. Check settings before restarting.'
+        return false
+    end
+    profile, scope, warning = p, s, nil
+    reset('Selection changed')
+    return true
 end
 
 local function sample(car, id, auto, bike, hp)
@@ -155,7 +210,7 @@ registerForEvent('onOverlayClose', function() visible = false end)
 registerForEvent('onDraw', function()
     if not ready or not visible then return end
     if ImGui.Begin('Silverhand Performance Handling') then
-        ImGui.Text('0.1.0 private preview')
+        ImGui.Text('0.1.1 private preview')
         ImGui.Text('Selected  ' .. names[profile] .. ' / ' .. scopes[scope])
         ImGui.Separator()
         for _,key in ipairs({'stock','grip','arcade','drift'}) do
@@ -176,8 +231,16 @@ registerForEvent('onDraw', function()
     ImGui.End()
 end)
 
--- Read-only, fresh table. Unverified profiles carry no numerical forecasts.
+local configuring = false
 return {
+    configure=function(request)
+        if configuring then return false end
+        configuring = true
+        local ok, accepted = pcall(configure, request)
+        configuring = false
+        return ok and accepted == true
+    end,
+    -- Read-only, fresh table. Unverified profiles carry no numerical forecasts.
     getResponse=function(id)
         if ready and current and current == id then
             return {version=1, vehicleId=current, profile=profile, verified=false}

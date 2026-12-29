@@ -4,7 +4,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parent
-VERSION = '0.1.0'
+VERSION = '0.1.1'
 NAME = f'Silverhand-Performance-Handling-{VERSION}.zip'
 PREFIX = 'bin/x64/plugins/cyber_engine_tweaks/mods/SilverhandHandling/'
 FILES = ('init.lua', 'silverhand_response.lua', 'README.md', 'CHANGELOG.md', 'ORIGIN.md')
