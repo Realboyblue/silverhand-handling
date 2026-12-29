@@ -19,3 +19,7 @@ Supersedes the offline-only status above. See Measurements.md for initial 2.51 m
 ## 0.1.1 RC1
 
 Freeze the manual experience after the standalone Hella and Hoon checks and the optional motorcycle comparison. See Measurements.md for intervals and limitations. The car used a consistent private quicksave with pre-existing damage. Both trials were incident-free. Keep the tested response code unchanged. Existing frame-rate evidence does not warrant applying the alternative cadence calculation. Public attribution is in ORIGIN.md and full source references are in Provenance.md. The game receives the same Lua bytes as in the tests. The independent controller must keep Stock numerical assumptions. Remaining optional modes and further vehicle work have their own validation queue.
+
+## Initial public beta
+
+The only runtime change from v0.1.1-rc.1 is the CET status string. Compare the ZIP Lua entries to RC1 and retain the release tag. The autonomous scope transition check on an isolated Hoon is in Measurements.md. It provides no numerical driving coefficients.

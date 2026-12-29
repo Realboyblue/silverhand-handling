@@ -210,7 +210,7 @@ registerForEvent('onOverlayClose', function() visible = false end)
 registerForEvent('onDraw', function()
     if not ready or not visible then return end
     if ImGui.Begin('Silverhand Performance Handling') then
-        ImGui.Text('0.1.1 private preview')
+        ImGui.Text('0.1.1 beta')
         ImGui.Text('Selected  ' .. names[profile] .. ' / ' .. scopes[scope])
         ImGui.Separator()
         for _,key in ipairs({'stock','grip','arcade','drift'}) do

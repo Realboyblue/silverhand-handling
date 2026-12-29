@@ -2,6 +2,8 @@
 
 ## 0.1.1 · 2026-12-29
 
+- Label the standalone build as a beta in the CET overlay.
+
 - Added version 1 companion profile selection when parked under manual control. A successful call saves and verifies both preferences.
 - Checked manual acceleration on the Hoon, Hella and a motorcycle. Compared braking on both cars and steering in the Hoon. No change to the handling calculations.
 

@@ -26,3 +26,7 @@ PC 2.51, private standalone installation. Both runs reloaded the same owned Hell
 | Distance over the braking interval | 2.450 m | 1.692 m |
 
 Both runs used a 2.55 s key hold. The game sampled 2.580 s and 2.534 s. The short bands use planar speed, with linear interpolation between adjacent full-pedal samples at the first forward crossing. Distance follows cumulative horizontal travel. The acceleration comparison stays in first gear and ends before a 137 ms Stock hitch near 7.7 m/s. Different positions, gear shifts and grade preclude a fixed multiplier. The clip uses the 3D speed magnitude, which differs from horizontal speed and the dashboard. Neither a 0–100 time nor a complete stopping distance is implied.
+
+## Scope transition
+
+On a separate standalone Hoon run with Grip and Autonomous selected, the vehicle-bound response indicated Grip on 84 of 273 frames under native AutoDrive and zero of 243 manual frames including takeover. The physical input and velocity gates mean the effect is intermittent. No change in vehicle health. This confirms the scope transition only.

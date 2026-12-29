@@ -50,7 +50,7 @@ Call once per requested change with the overlay closed. The player must be the d
 - Manual Archer Hella. Stock needed 2.45 m to slow from 8 to 4 m/s. Arcade needed 1.69 m over the same speed band.
 - A motorcycle reached 11 m/s from 4 m/s in 0.624 s on Stock, 0.546 s on Arcade and 0.618 s after returning to Stock.
 
-Single comparisons, different road grades and timing. These figures do not predict the gain on another vehicle. Active autonomous assistance and sustained drift performance remain unverified.
+Single comparisons, different road grades and timing. These figures do not predict the gain on another vehicle. Grip was active during a native AutoDrive check and disengaged on takeover. Autonomous performance and sustained drift remain unverified.
 
 ## Remove or roll back
 

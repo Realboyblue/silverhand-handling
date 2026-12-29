@@ -19,3 +19,6 @@
 - [ ] Expand the vehicle sample and establish repeatability. Verify handling while the optional controller is active, braking under traffic and recovery from sustained sideslip.
 
 - [x] Owned Hella in standalone mode, Stock and Arcade manual throttle and braking. Comparison in Measurements.md.
+
+- [x] Native AutoDrive scope switches off on manual takeover. No autonomous pace claim.
+- [x] Correct the displayed build label for the beta. Retain RC1 for rollback.
