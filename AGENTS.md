@@ -1,6 +1,6 @@
 # Working on Silverhand Performance Handling
 
-This repository owns the standalone CET folder `SilverhandHandling` and its documentation, build and synthetic tests. Read `Continuation.md`, `PunchCard.md` and `ORIGIN.md` before changing behavior. The public ancestor remains a reference.
+This repository owns the standalone CET folder `SilverhandHandling` and its documentation, build and synthetic tests. Read `Continuation.md`, `PunchCard.md` and `Provenance.md` before changing behavior. The public ancestor remains a reference.
 
 - Keep Stock inert and preserve native controls, records, gearing, vehicle identity and other mods' files. Use per-frame impulses only for the eligible player's current vehicle. Reset continuity across every interruption. Keep car yaw assistance off motorcycles.
 - Keep standalone behavior independent of other products. Keep the response lookup read-only. The separate parked selector saves only the two preferences after checking driver eligibility. Keep unknown measurements unverified. Never assume another mod can stop, steer or accelerate as predicted.

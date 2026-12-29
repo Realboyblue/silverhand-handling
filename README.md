@@ -1,8 +1,8 @@
 # Silverhand Performance Handling
 
-**0.1.1 · Private preview · Offline tests only**
+**0.1.1 · Cyberpunk 2077 PC**
 
-A standalone Cyber Engine Tweaks (CET) handling mod for Cyberpunk 2077 on PC. Drive the car or motorcycle yourself. No Silverhand driver, additional controller, service or other mod is required beyond CET. The target is game 2.51 with a compatible CET build. The preview has yet to be driven in the game.
+A standalone Cyber Engine Tweaks (CET) handling mod for Cyberpunk 2077 on PC. Drive the car or motorcycle yourself. No Silverhand driver, additional controller, service or other mod is required beyond CET. Tested on game 2.51 with a compatible CET build.
 
 ## Install and drive
 
@@ -42,7 +42,15 @@ Call once per requested change with the overlay closed. The player must be the d
 - Extra power depends on measured acceleration, throttle, pitch, corner load and slip. It fades at high speed. Native differences survive through delivered power and motion. The mod does not identify front, rear or all-wheel drive or override the differential. Added braking follows actual deceleration under service brake. No acceleration assist starts the vehicle from rest.
 - Turn-in tapers into directional damping as speed rises. A car can receive a balanced yaw couple during turn-in and slide recovery. Bikes retain native steering and roll with lateral support only when lean and turning agree. Suspension support damps vertical motion relative to pitch and adds limited straight-line load. It does not measure wheel contact forces or replace spring rates.
 - Stops on a missing driver, changed vehicle, unsupported class, unsafe attitude, airborne state, scene physics, relevant quickhacks, low health, abrupt movement, reverse, a long frame, menus, shutdown or lost eligibility. A fresh baseline is required after an interruption. A queued impulse and existing momentum cannot be taken back. Brake normally.
-- No traffic sensing, path planning, crash prevention, automatic drift initiation or verified improvement in actual driving. Car and bike balance, custom vehicles, crest behavior and simultaneous physics mods need in-game checks.
+- No traffic sensing, path planning, crash prevention or automatic drift initiation. Drift, bike balance, custom vehicles and crests need further checks.
+
+## What was checked
+
+- Manual Type-66 Hoon with the same 2.55-second accelerator input. Stock peaked at 70.8 km/h, Grip at 74.1 and Arcade at 78.3. Grip reduced peak sideslip in one steering test but finished a little farther off heading.
+- Manual Archer Hella. Stock needed 2.45 m to slow from 8 to 4 m/s. Arcade needed 1.69 m over the same speed band.
+- A motorcycle reached 11 m/s from 4 m/s in 0.624 s on Stock, 0.546 s on Arcade and 0.618 s after returning to Stock.
+
+Single comparisons, different road grades and timing. These figures do not predict the gain on another vehicle. Active autonomous assistance and sustained drift performance remain unverified.
 
 ## Remove or roll back
 

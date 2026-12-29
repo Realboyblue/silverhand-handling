@@ -15,3 +15,7 @@ The highest-risk gaps are actual CET API and event behavior, game timing, power 
 ## 0.1.1 live follow-up
 
 Supersedes the offline-only status above. See Measurements.md for initial 2.51 manual trials. Independent Hoon test with no sibling installed. Stock and Arcade were switched through the overlay and preferences verified. Shot-to-shot throttle and grade differences preclude broad tuning claims. Keep runtime profile metadata unverified for controller calibration. No tuning edits from these trials.
+
+## 0.1.1 RC1
+
+Freeze the manual experience after the standalone Hella and Hoon checks and the optional motorcycle comparison. See Measurements.md for intervals and limitations. The car used a consistent private quicksave with pre-existing damage. Both trials were incident-free. Keep the tested response code unchanged. Existing frame-rate evidence does not warrant applying the alternative cadence calculation. Public attribution is in ORIGIN.md and full source references are in Provenance.md. The game receives the same Lua bytes as in the tests. The independent controller must keep Stock numerical assumptions. Remaining optional modes and further vehicle work have their own validation queue.

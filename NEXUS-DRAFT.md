@@ -1,19 +1,38 @@
 # Silverhand Performance Handling
 
-**Private draft for 0.1.1. Unpublished. Early PC 2.51 trials.**
+Choose how your car or bike responds while you drive. Switch back to Stock whenever you want.
 
-Give your own car or motorcycle a different feel from the CET overlay. Start in Stock, choose Performance Grip for added corner support, or try Arcade Performance for stronger responses. Drift is for cars and follows an existing powered slide. Lift or straighten to begin the catch. The game keeps control of its pedals, drivetrain and steering.
+## Presets
 
-The mod runs independently. Select Manual for your own driving, Autonomous for native AutoDrive or an optional compatible Silverhand Autopilot, or Both. It adds brief forces while the current vehicle is eligible. Stock stops new assistance. The vehicle keeps its momentum.
+- **Stock** turns off new assistance. Other vehicle tuning stays in effect.
+- **Performance Grip** adds braking, turn-in and lateral support.
+- **Arcade Performance** gives stronger acceleration, corner support and braking.
+- **Drift** is experimental and car-only. It responds to a powered slide you start. Bikes stay stock in Drift.
 
-**Requirements and installation**
+## Requirements and installation
 
-Targeting Cyberpunk 2077 2.51 on PC with compatible Cyber Engine Tweaks. Quit, extract into the game root, then open the CET overlay while parked. Choose Silverhand Performance Handling and close the overlay to drive. Defaults are Stock and Manual.
+- Tested on Cyberpunk 2077 PC 2.51 with Cyber Engine Tweaks. No other Silverhand product required.
+- Quit the game. Back up an older SilverhandHandling folder. Disable legacy Cinematic or other overlapping physics assists.
+- Extract **Silverhand-Performance-Handling-0.1.1.zip** into the game folder.
 
-**Limits**
+## Controls
 
-An initial Type-66 Hoon check showed a higher peak speed and shorter braking segment with Grip and Arcade than with Stock. A motorcycle also responded to Arcade and returned to its previous performance when set to Stock. Your vehicle, road and other mods can affect the result. Drift, suspension, bike balance and broad compatibility need further testing.
+- Park and open the Cyber Engine Tweaks overlay. Find **Silverhand Performance Handling**.
+- Start with **Performance Grip** and **Manual**. Choose **Autonomous** or **Both** if you want assistance on supported AutoDrive trips.
+- Close the overlay and drive normally. A fresh install starts in Stock and Manual. Choices are saved.
+- Assistance starts above about 11 km/h. Native steering, gearing and pedal controls remain active.
 
-**Removal**
+## What changed in the game
 
-Select Stock, park, quit and remove only `bin/x64/plugins/cyber_engine_tweaks/mods/SilverhandHandling/`. Restore a previously backed-up complete folder to downgrade. Includes no game assets. Derived from Realboyblue's Project Silverhand Cinematic work. See ORIGIN.md for source history.
+- Type-66 Hoon, same 2.55 s accelerator input. Stock reached 70.8 km/h, Grip 74.1 and Arcade 78.3.
+- Archer Hella, braking from 8 to 4 m/s. Stock covered 2.45 m and Arcade 1.69 m.
+- Motorcycle, acceleration from 4 to 11 m/s. Stock took 0.624 s, Arcade 0.546 s and Stock again 0.618 s.
+- Single manual comparisons. Timing, grade and vehicle matter. Grip reduced peak sideslip in one steering check but finished slightly farther off heading.
+- Sustained drifting, custom vehicles and active autonomous assists need further testing. Avoid stacking physics mods.
+
+## Removal and changes
+
+- Park, select Stock and quit. Remove only `bin/x64/plugins/cyber_engine_tweaks/mods/SilverhandHandling/`. No vehicle database edits.
+- **0.1.1** includes four presets, saved driving scope and an optional parked selection interface.
+
+Based on Realboyblue’s Project Silverhand Cinematic handling. Unofficial fan project.
