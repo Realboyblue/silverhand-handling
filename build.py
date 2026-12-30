@@ -1,4 +1,4 @@
-"""Build the standalone CET preview without reading a game or another checkout."""
+"""Build the standalone CET release without reading a game or another checkout."""
 from hashlib import sha256
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo
@@ -15,7 +15,13 @@ def build(out=ROOT / 'dist'):
     target = out / NAME
     with ZipFile(target, 'w') as archive:
         for name in FILES:
-            source = ROOT / 'SilverhandHandling' / name if name.endswith('.lua') else ROOT / name
+            if name.endswith('.lua'):
+                source = ROOT / 'SilverhandHandling' / name
+            elif name == 'README.md':
+                # Preserve the published player guide independently of the GitHub landing page.
+                source = ROOT / 'distribution' / name
+            else:
+                source = ROOT / name
             data = source.read_bytes()
             if name in {'init.lua', 'README.md', 'CHANGELOG.md'} and VERSION.encode() not in data:
                 raise ValueError(f'Check version in {name}')

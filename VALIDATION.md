@@ -2,7 +2,7 @@
 
 ## Reproduce offline
 
-Run `python3 test.py`. The runner builds two packages in a temporary tree, checks identical bytes, checks the digest, checks every filename, extracts one build and runs the actual Lua. A mock CET supplies only synthetic data. The development run used the system Lua 5.4 shared library. CET loading, native event delivery and real vehicle response remain unverified.
+Run `python3 test.py`. The runner builds two packages in a temporary tree, checks identical bytes, checks the digest, checks every filename, extracts one build and runs the actual Lua. A mock CET supplies only synthetic data. The development run used the system Lua 5.4 shared library. These offline tests cannot verify CET loading or native force delivery. See [gameplay measurements](Measurements.md) for the separate PC trials.
 
 ### Straight-line comparison
 
@@ -29,7 +29,7 @@ The suite also checks energy-neutral lateral rotation, high-speed damping, no bo
 
 The 0.1.1 packaged lifecycle suite also checks every valid preference combination, verifies file readback, rejects malformed requests, moving or non-idle vehicles, uncertain AI ownership, legacy RoadPilot, menus, scene and overlay use, and tests write, close and readback failures. The tests count file opens across ordinary frame updates. Re-running the synthetic comparisons produced the same responses as 0.1.0.
 
-## In-game acceptance still open
+## Further in-game comparisons
 
 Use a separately authorized test installation. Establish a native baseline with this mod absent, then re-run Stock on the same vehicle, road, direction, weather and controller. Disable overlapping handling mods first. Repeat each comparison in both directions at least three times. Record failed runs and dispersion. Separate human-driver findings from autonomous ones.
 

@@ -26,8 +26,19 @@ The only runtime change from v0.1.1-rc.1 is the CET status string. Compare the Z
 
 ## Released on Nexus
 
-[Beta 0.1.1](https://www.nexusmods.com/cyberpunk2077/mods/42826), file 197843, tag `v0.1.1-beta.1`, source `7cbbfde534`. Verified the public ZIP against the build. See [release checksums](Releases.md). Keep GitHub private.
+[Beta 0.1.1](https://www.nexusmods.com/cyberpunk2077/mods/42826), file 197843, tag `v0.1.1-beta.1`, source `7cbbfde534`. Verified the public ZIP against the build. See [release checksums](Releases.md).
 
 ## Optional independent controller
 
 The public beta ran in Grip with Autonomous scope on a Hoon alongside private Autopilot alpha.3. The companion was active for 4,738 samples. Grip reported active for 3,296 of those and for zero of the 296 sampled after handback. Native AutoDrive remained off. The operator restored Stock and Manual while parked. This checks activation and handoff only. The ride missed its destination. No verified response coefficients or pace comparison follow from these counts.
+
+
+## Community maintenance
+
+Before opening the standalone repository, the remote advertised `main` at `a1a560c` and four annotated tags. The audit enumerated all reachable objects with `git rev-list --objects`, inspected every tree and path with `git ls-tree -r`, and checked object contents and metadata with `git cat-file`. This covered 7 commits, 12 trees, 51 UTF-8 file revisions and 4 tags across 19 filenames. The author, committer and tagger used GitHub noreply addresses. Credential and local-path checks found no sensitive matches. Long strings were identified as package names, game paths or API identifiers. No saves, raw telemetry, proprietary game files, framework binaries, external modules or bundled third-party assets were found. Published comparisons contain aggregate gameplay results.
+
+The permission and attribution review covered [credits](ORIGIN.md), [provenance](Provenance.md), the project history and dependency boundaries. The handling code descends from the project’s own Cinematic work. No competing source license or bundled external code was identified. The [MIT license](LICENSE) covers original project work. It grants no rights to the game or external tools.
+
+The repository landing page now points to the live Nexus listing. The original release guide is preserved in `distribution/README.md`. Rebuilding with `python3 build.py` retained the exact [0.1.1 ZIP digest](Releases.md) and both Lua files stayed identical to `v0.1.1-beta.1`. `python3 test.py` passed, including deterministic packaging, synthetic comparisons and mocked lifecycle checks.
+
+The [issue queue](https://github.com/Realboyblue/silverhand-handling/issues) contains four starter tasks. Review new reports and [pull requests](https://github.com/Realboyblue/silverhand-handling/pulls) during normal maintenance. Validate alternatives against the same baselines, keep required notices and publish only after testing. See [the punch card](PunchCard.md#community-work) for outstanding public-link and permissions checks.

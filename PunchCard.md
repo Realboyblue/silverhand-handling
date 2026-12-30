@@ -1,4 +1,4 @@
-# Punch card · 0.1.1 RC1
+# Punch card · 0.1.1 beta
 
 - [x] Trace the public Cinematic implementation and later native vehicle response research. Record exact revisions in Provenance.md.
 - [x] Isolate player-only, grounded, per-frame effects with four selectable profiles, separate Manual / Autonomous / Both, a CET panel and two saved preferences.
@@ -27,4 +27,16 @@
 
 ## Released on Nexus
 
-[Beta 0.1.1](https://www.nexusmods.com/cyberpunk2077/mods/42826), file 197843, tag `v0.1.1-beta.1`, source `7cbbfde534`. Verified the public ZIP against the build. See [release checksums](Releases.md). Keep GitHub private.
+[Beta 0.1.1](https://www.nexusmods.com/cyberpunk2077/mods/42826), file 197843, tag `v0.1.1-beta.1`, source `7cbbfde534`. Verified the public ZIP against the build. See [release checksums](Releases.md).
+
+
+## Community work
+
+- [x] COMM-01. Reviewed the complete pre-opening history through `a1a560c` and all four annotated release tags. See [audit evidence](Continuation.md#community-maintenance).
+- [ ] Confirm anonymous access to the public repository and pull-request interface after the visibility switch.
+- [x] COMM-02. Added the [MIT license](LICENSE) for original project work. Kept the [credits](ORIGIN.md) and [source history](Provenance.md).
+- [x] COMM-03. Added [contribution instructions](CONTRIBUTING.md), installation, build, test and API documentation. GitHub confirmed four open issues with help wanted labels. Issue 4 also has the good first issue label.
+- [x] COMM-04. Linked the [Nexus release](https://www.nexusmods.com/cyberpunk2077/mods/42826) from the repository landing page.
+- [ ] Verify the reciprocal Nexus link and compatible modification and redistribution permissions on the live listing.
+- [x] COMM-05. Opened [vehicle comparisons](https://github.com/Realboyblue/silverhand-handling/issues/1), [motorcycle handling](https://github.com/Realboyblue/silverhand-handling/issues/2), [Drift recovery](https://github.com/Realboyblue/silverhand-handling/issues/3) and [compatibility](https://github.com/Realboyblue/silverhand-handling/issues/4). The tests themselves remain open.
+- [x] COMM-06. Added normal maintenance review and validation steps to the maintainer and contribution guides. The initial pull request search was empty. Continue reviewing submissions on technical merit.
