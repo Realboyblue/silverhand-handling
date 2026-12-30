@@ -41,10 +41,14 @@ The permission and attribution review covered [credits](ORIGIN.md), [provenance]
 
 The repository landing page now points to the live Nexus listing. The original release guide is preserved in `distribution/README.md`. Rebuilding with `python3 build.py` retained the exact [0.1.1 ZIP digest](Releases.md) and both Lua files stayed identical to `v0.1.1-beta.1`. `python3 test.py` passed, including deterministic packaging, synthetic comparisons and mocked lifecycle checks.
 
-The [issue queue](https://github.com/Realboyblue/silverhand-handling/issues) contains four starter tasks. Review new reports and [pull requests](https://github.com/Realboyblue/silverhand-handling/pulls) during normal maintenance. Validate alternatives against the same baselines, keep required notices and publish only after testing. See [the punch card](PunchCard.md#community-work) for the outstanding Nexus link and permissions checks.
+The [issue queue](https://github.com/Realboyblue/silverhand-handling/issues) contains four starter tasks. Review new reports and [pull requests](https://github.com/Realboyblue/silverhand-handling/pulls) during normal maintenance. Validate alternatives against the same baselines, keep required notices and publish only after testing. See [the punch card](PunchCard.md#community-work) for the completed Nexus link and permissions checks.
 
 ## Public access verification
 
 Before the visibility change, a second audit through [the community documentation commit](https://github.com/Realboyblue/silverhand-handling/commit/94fd5b9661e564e7c5406d6853abbdffc0739648) covered 8 commits, 14 trees, 59 file revisions across 22 paths and the same four annotated tags. No sensitive files or conflicting license terms were found.
 
 After the switch, anonymous HTTPS Git and the public GitHub API returned the same `main` commit, `94fd5b9`. The [repository metadata](https://api.github.com/repos/Realboyblue/silverhand-handling) returned HTTP 200 with public visibility, MIT license recognition, forking allowed, Issues and pull requests enabled, and pull request creation policy `all`. Unauthenticated requests to both lists returned HTTP 200. Four [open issues](https://github.com/Realboyblue/silverhand-handling/issues) had the help wanted label, [issue 4](https://github.com/Realboyblue/silverhand-handling/issues/4) also had good first issue, and the [pull request list](https://github.com/Realboyblue/silverhand-handling/pulls) was empty. Only `main` was advertised as a remote branch.
+
+## COMM-04 · 2026-12-29
+
+Reloaded the [Nexus listing](https://www.nexusmods.com/cyberpunk2077/mods/42826) after saving. Verified both destination URLs for the repository and issue tracker. The expanded permissions matched the complete MIT notice after normalizing whitespace. Game and third-party rights remain separate. The [legacy listing](https://www.nexusmods.com/cyberpunk2077/mods/42418) links all three modular releases and all four repositories. The downloads are unchanged.

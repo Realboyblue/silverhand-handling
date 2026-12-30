@@ -37,6 +37,6 @@
 - [x] COMM-02. Added the [MIT license](LICENSE) for original project work. Kept the [credits](ORIGIN.md) and [source history](Provenance.md).
 - [x] COMM-03. Added [contribution instructions](CONTRIBUTING.md), installation, build, test and API documentation. GitHub confirmed four open issues with help wanted labels. Issue 4 also has the good first issue label.
 - [x] COMM-04. Linked the [Nexus release](https://www.nexusmods.com/cyberpunk2077/mods/42826) from the repository landing page.
-- [ ] Verify the reciprocal Nexus link and compatible modification and redistribution permissions on the live listing.
+- [x] Verified the Nexus source and issues links and matched the custom permissions to the complete MIT notice.
 - [x] COMM-05. Opened [vehicle comparisons](https://github.com/Realboyblue/silverhand-handling/issues/1), [motorcycle handling](https://github.com/Realboyblue/silverhand-handling/issues/2), [Drift recovery](https://github.com/Realboyblue/silverhand-handling/issues/3) and [compatibility](https://github.com/Realboyblue/silverhand-handling/issues/4). The tests themselves remain open.
 - [x] COMM-06. Added normal maintenance review and validation steps to the maintainer and contribution guides. The initial pull request search was empty. Continue reviewing submissions on technical merit.
