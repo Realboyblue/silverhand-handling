@@ -33,7 +33,7 @@
 ## Community work
 
 - [x] COMM-01. Reviewed the complete pre-opening history through `a1a560c` and all four annotated release tags. See [audit evidence](Continuation.md#community-maintenance).
-- [ ] Confirm anonymous access to the public repository and pull-request interface after the visibility switch.
+- [x] COMM-01. Confirmed anonymous access to [public main](https://github.com/Realboyblue/silverhand-handling), [issues](https://github.com/Realboyblue/silverhand-handling/issues) and [pull requests](https://github.com/Realboyblue/silverhand-handling/pulls). GitHub permits forks and pull requests from all contributors. [Verification](Continuation.md#public-access-verification).
 - [x] COMM-02. Added the [MIT license](LICENSE) for original project work. Kept the [credits](ORIGIN.md) and [source history](Provenance.md).
 - [x] COMM-03. Added [contribution instructions](CONTRIBUTING.md), installation, build, test and API documentation. GitHub confirmed four open issues with help wanted labels. Issue 4 also has the good first issue label.
 - [x] COMM-04. Linked the [Nexus release](https://www.nexusmods.com/cyberpunk2077/mods/42826) from the repository landing page.
