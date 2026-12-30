@@ -1,5 +1,7 @@
 # Silverhand Performance Handling
 
+Optional controller · [Silverhand Autonomous Driver](https://www.nexusmods.com/cyberpunk2077/mods/42838) · [source and issues](https://github.com/Realboyblue/silverhand-autopilot). This Linux/Proton alpha requires its own host and local lane graph. Native AutoDrive remains supported.
+
 [Download 0.1.1 beta on Nexus Mods](https://www.nexusmods.com/cyberpunk2077/mods/42826) · [Player guide](distribution/README.md) · [Report a problem](https://github.com/Realboyblue/silverhand-handling/issues/new) · [Contribute](CONTRIBUTING.md)
 
 Change how cars and motorcycles respond in Cyberpunk 2077 on PC. Choose stronger braking and corner support, a more responsive arcade setup, or a car-only drift assist. The mod applies brief forces to the vehicle you drive and leaves its tuning records alone. **Stock** stops new assistance. The vehicle keeps its momentum.

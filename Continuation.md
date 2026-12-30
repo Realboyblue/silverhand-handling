@@ -1,5 +1,7 @@
 # Continuation · 0.1.1 · 2026-12-29
 
+[Silverhand Autonomous Driver](https://www.nexusmods.com/cyberpunk2077/mods/42838) is a separate experimental alpha. Keep native AutoDrive independent and route controller reports to its [source and issues](https://github.com/Realboyblue/silverhand-autopilot).
+
 The [0.1.1 beta](Releases.md) is live on Nexus. The source tree and build are independent of the original combined driver and sibling repositories. See ORIGIN.md for lineage, VALIDATION.md for evidence and PunchCard.md for open work.
 
 `SilverhandHandling/init.lua` owns the CET adapter, overlay, preference file, eligibility guards and event queue. `silverhand_response.lua` computes motion and continuity state without engine handles. Profile and scope changes clear state, as do ownership changes and invalid samples. A stable baseline is required before any force. Existing impulses are transient and actual momentum remains.

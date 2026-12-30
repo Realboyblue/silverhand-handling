@@ -1,5 +1,7 @@
 # Punch card · 0.1.1 beta
 
+- [x] Link the optional [Silverhand Autonomous Driver](https://www.nexusmods.com/cyberpunk2077/mods/42838) alpha and its [source and issues](https://github.com/Realboyblue/silverhand-autopilot). No change to this mod’s downloads.
+
 - [x] Trace the public Cinematic implementation and later native vehicle response research. Record exact revisions in Provenance.md.
 - [x] Isolate player-only, grounded, per-frame effects with four selectable profiles, separate Manual / Autonomous / Both, a CET panel and two saved preferences.
 - [x] Keep powered response vehicle-dependent, limit high-speed yaw, support service braking and grounded heave, gate car slide release and catch, preserve bike balance.
