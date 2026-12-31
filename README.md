@@ -38,3 +38,24 @@ python3 build.py
 ```
 
 The build produces a game-root ZIP under `dist/`. See [Contributing](CONTRIBUTING.md) for the two CET integration calls and how to test changes. The original code and documentation are [MIT licensed](LICENSE). Keep the copyright and permission notice when redistributing copies or substantial portions. See [credits](ORIGIN.md) and [source history](Provenance.md). No game assets or third-party framework binaries are included.
+
+## Choosing Silverhand mods
+
+Install only the features you want. Keep one driving controller and one handling system active. Each standalone project lists its own framework requirements.
+
+| Project | Purpose | Compatibility |
+| --- | --- | --- |
+| [Who's Driving?](https://www.nexusmods.com/cyberpunk2077/mods/42823) | Driver appearance and seating | Optional. Use one camera and seat replacement. |
+| [Johnny Personality](https://www.nexusmods.com/cyberpunk2077/mods/42825) | Trip dialogue | Optional. Works with native AutoDrive. |
+| [Performance Handling](https://www.nexusmods.com/cyberpunk2077/mods/42826) | Assists native handling | Choose this or Vehicle Dynamics. |
+| Silverhand Vehicle Dynamics | Experimental Jolt-based driving forces | In development. Keep Performance Handling and other vehicle force writers disabled. |
+| [Autonomous Driver](https://www.nexusmods.com/cyberpunk2077/mods/42838) | Experimental Linux/Proton route planning and control | Start with stock handling. Performance Handling is optional. Pairing with Vehicle Dynamics is still under test. |
+| Night City Proving Grounds | Standalone driving and test course | In development for stock driving. No Silverhand controller required. |
+| [Original Johnny Takes the Wheel](https://www.nexusmods.com/cyberpunk2077/mods/42418) | Legacy combined release | Keep it in a separate profile. |
+| Night City Traffic Intelligence | Ambient traffic research | Deferred. No dependency. |
+
+### Upgrading from the legacy release
+
+Park, exit the game and stop the old host. Back up the current profile. Follow the removal guide for the exact legacy version before installing individual components. Keep the original archive for rollback. Avoid deleting shared framework folders.
+
+When reporting a compatibility problem, include game and mod versions, vehicle, input device, enabled components and the steps that reproduce it. Keep saves and personal paths out of public reports.
