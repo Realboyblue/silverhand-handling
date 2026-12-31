@@ -1,6 +1,6 @@
 # Silverhand Performance Handling
 
-[Watch stock and Performance Grip brake side by side](https://github.com/Realboyblue/silverhand-handling/releases/download/v0.1.1-beta.1/Silverhand-Performance-Handling-0.1.1-Grip.mp4) · [Tagged build and checksums](https://github.com/Realboyblue/silverhand-handling/releases/tag/v0.1.1-beta.1)
+[Watch stock and Performance Grip brake side by side](https://youtu.be/Y1Yl9lD10n4) · [Screenshots on Nexus](https://www.nexusmods.com/cyberpunk2077/mods/42826?tab=images) · [Tagged build and checksums](https://github.com/Realboyblue/silverhand-handling/releases/tag/v0.1.1-beta.1)
 
 Optional controller · [Silverhand Autonomous Driver](https://www.nexusmods.com/cyberpunk2077/mods/42838) · [source and issues](https://github.com/Realboyblue/silverhand-autopilot). This Linux/Proton alpha requires its own host and local lane graph. Native AutoDrive remains supported.
 
